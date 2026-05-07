@@ -1,0 +1,101 @@
+---
+title: '605.6'
+output: html_document
+date: "2025-10-08"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+```{r}
+library(tidyverse)
+library(BasketballAnalyzeR)
+```
+
+```{r}
+data("PbP.BDB")
+PbP <- PbPmanipulation(PbP.BDB)
+```
+
+```{r}
+PbP_GSW <- PbP %>% 
+  filter(team == "GSW")
+```
+
+```{r}
+expected_points <- PbP_GSW %>%
+  filter(ShotType %in% c("2P", "3P")) %>%
+  mutate(points = case_when(
+    ShotType == "2P" & result == "made" ~ 2,
+    ShotType == "3P" & result == "made" ~ 3,
+    TRUE ~ 0
+  )) %>%
+  summarise(total_expected_points = sum(points),
+            shots_attempted = n(),
+            avg_expected_points = mean(points))
+```
+
+```{r}
+assists_data <- PbP_GSW %>%
+  filter(!is.na(passer), result == "made") %>%
+  select(passer, player)
+
+assists_network <- assists_data %>%
+  count(passer, player) %>%
+  rename(from = passer, to = player, weight = n)
+
+plot_assist_net(assists_network, layout = "circle", edge.col = "black", 
+                vertex.label.cex = 0.8, edge.width = assists_network$weight/2)
+```
+
+```{r}
+PbP_no_Curry <- PbP_GSW %>%
+  filter(!grepl("Stephen Curry", lineup))
+```
+
+```{r}
+expected_points_no_Curry <- PbP_no_Curry %>%
+  filter(ShotType %in% c("2P", "3P")) %>%
+  mutate(points = case_when(
+    ShotType == "2P" & result == "made" ~ 2,
+    ShotType == "3P" & result == "made" ~ 3,
+    TRUE ~ 0
+  )) %>%
+  summarise(total_expected_points = sum(points),
+            shots_attempted = n(),
+            avg_expected_points = mean(points))
+```
+
+```{r}
+assists_data_no_Curry <- PbP_no_Curry %>%
+  filter(!is.na(passer), result == "made") %>%
+  select(passer, player)
+
+assists_network_no_Curry <- assists_data_no_Curry %>%
+  count(passer, player) %>%
+  rename(from = passer, to = player, weight = n)
+
+plot_assist_net(assists_network_no_Curry, layout = "circle", edge.col = "black", 
+                vertex.label.cex = 0.8, edge.width = assists_network_no_Curry$weight/2)
+```
+

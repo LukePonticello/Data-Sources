@@ -1,0 +1,9 @@
+Team,S%,SV%,PDO,CF,CA,CF%,xGF,xGA,aGF,aGA,axDiff,SCF,SCA,SCF%,HDF,HDA,HDF%,HDGF,HDC%,HDGA,HDCO%,Season,Team_Season_Penguins_2024,Team_Season_Rangers_2023,Team_Season_Rangers_2024
+Penguins,7.2,0.922,99.4,4030.0,3719.0,52.0,201.9,188.1,168.0,172.0,-18.0,2074.0,1834.0,53.1,755.0,625.0,54.7,75.0,9.0,77.0,11.0,2023,False,False,False
+Penguins,,,,,,,,,,,,,,,,,,,,,,2023,False,False,False
+Penguins,7.9,0.919,99.8,4190.0,3919.0,51.7,184.6,171.3,179.0,172.0,-6.0,1925.0,1869.0,50.7,705.0,623.0,53.1,71.0,9.1,73.0,10.5,2024,True,False,False
+Penguins,,,,,,,,,,,,,,,,,,,,,,2024,True,False,False
+Rangers,8.4,0.926,101.1,3607.0,3630.0,49.8,178.5,180.7,180.0,153.0,29.0,1866.0,1854.0,50.2,612.0,626.0,49.4,72.0,10.5,54.0,7.9,2023,False,True,False
+Rangers,,,,,,,,,,,,,,,,,,,,,,2023,False,True,False
+Rangers,7.8,0.921,99.9,3959.0,3874.0,50.5,169.0,167.8,166.0,165.0,0.0,1855.0,1834.0,50.3,605.0,657.0,47.9,55.0,8.3,73.0,10.0,2024,False,False,True
+Rangers,,,,,,,,,,,,,,,,,,,,,,2024,False,False,True

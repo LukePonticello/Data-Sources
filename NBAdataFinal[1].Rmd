@@ -1,0 +1,250 @@
+---
+title: "NBAFINALPROJ"
+output: html_document
+date: "2025-12-7"
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.width = 10, fig.height = 6)
+
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(ggplot2)
+library(readr)
+library(purrr)
+library(car)
+library(scales)
+```
+
+
+```{r setup, include=FALSE}
+files <- list.files(pattern = "^NBA_PBP_.*\\.csv$")
+
+if(length(files) == 0) stop("No CSV files found. Make sure the 5 NBA_PBP_*.csv files are in this folder.")
+
+pbp <- map_dfr(files, ~{
+  message("Loading ", .x)
+  read_csv(.x, show_col_types = FALSE, guess_max = 5000)
+})
+
+# Keep only seasons where Coach's Challenge existed
+pbp <- pbp %>%
+  mutate(year = str_sub(game_id, 1, 4)) %>%
+  filter(year %in% c("2019", "2020", "2021")) %>%
+  select(-year)
+
+cat("Total plays loaded (2019-2021):", scales::comma(nrow(pbp)), "\n")
+```
+
+
+```{r setup, include=FALSE}
+str(pbp)
+```
+```{r}
+player_stats <- reviews %>%
+  group_by(player) %>%
+  summarise(
+    involvements = n(),
+    overturned_count = sum(overturned),
+    overturn_rate = mean(overturned),
+    .groups = "drop"
+  ) %>%
+  filter(involvements >= 5) %>%
+  arrange(desc(overturned_count)) %>%
+  slice_head(n = 20)
+
+ggplot(player_stats, aes(x = reorder(player, overturned_count), y = overturned_count)) +
+  geom_col(fill = "#E63946", alpha = 0.9) +
+  coord_flip() +
+  labs(
+    theme_minimal(base_size = 12) +
+    labs(
+      title = "Players Most Frequently Involved in Overturned Calls",
+      subtitle = "Minimum 5 involvements",
+      x = "Player",
+      y = "Number of Overturned Calls"
+    )
+  )
+```
+
+
+```{r setup, include=FALSE}
+pbp <- pbp %>%
+  mutate(
+    desc = coalesce(
+      home_desc, visitor_desc, neutral_desc,
+      description, event_description, text, Event_Msg_Type_Description
+    ),
+    desc_lower = str_to_lower(desc)
+  ) %>%
+  filter(
+    str_detect(desc_lower,
+               regex("coach.?s challenge|replay center|overturned|upheld|confirmed|stands|successful|unsuccessful", 
+                     ignore_case = TRUE))
+```
+
+
+```{r setup, include=FALSE}
+reviews <- pbp %>%
+  mutate(
+    overturned = as.integer(str_detect(desc_lower, "overturned|successful")),
+    call_type = case_when(
+      str_detect(desc_lower, "foul")                  ~ "Foul",
+      str_detect(desc_lower, "out.?of.?bounds|oob")       ~ "Out of Bounds",
+      str_detect(desc_lower, "goaltend|goal.?tend")   ~ "Goaltending",
+      str_detect(desc_lower, "clock|time")            ~ "Clock Issue",
+      TRUE                                            ~ "Other"
+    ),
+    period = as.factor(period),
+    # Extract player names (A. Player, First Last, etc.)
+    player = str_extract_all(desc, "[A-Z][.]\\s?[A-Za-z\\-]+|[A-Z][a-z]+\\s[A-Z][a-z]+")
+  ) %>%
+  unnest(player) %>%
+  filter(!is.na(player), str_length(player) >= 4) %>%
+  mutate(player = str_trim(player))
+
+cat("Final dataset with one row per player per review:", scales::comma(nrow(reviews)), "\n")
+```
+
+
+```{r setup, include=FALSE}
+player_stats <- reviews %>%
+  group_by(player) %>%
+  summarise(
+    involvements = n(),
+    overturned_count = sum(overturned),
+    overturn_rate = mean(overturned),
+    .groups = "drop"
+  ) %>%
+  filter(involvements >= 5) %>%
+  arrange(desc(overturned_count)) %>%
+  slice_head(n = 20)
+
+ggplot(player_stats, aes(x = reorder(player, overturned_count), y = overturned_count)) +
+  geom_col(fill = "#E63946", alpha = 0.9) +
+  coord_flip() +
+  labs(
+    theme_minimal(base_size = 12) +
+    labs(
+      title = "Players Most Frequently Involved in Overturned Calls (2016–2021)",
+      subtitle = "Minimum 5 involvements",
+      x = "Player",
+      y = "Number of Overturned Calls"
+    )
+  )
+```
+
+
+```{r}
+home_data <- reviews %>%
+  distinct(game_id, eventnum, .keep_all = TRUE) %>%  # one row per challenge
+  mutate(
+    is_home_challenge = case_when(
+      str_detect(desc, regex("home|host", ignore_case = TRUE)) ~ 1,
+      str_detect(desc, regex("away|visitor", ignore_case = TRUE)) ~ 0,
+      TRUE ~ NA_real_
+    )
+  ) %>%
+  filter(!is.na(is_home_challenge)) %>%
+  group_by(is_home_challenge) %>%
+  summarise(
+    challenges = n(),
+    overturned = sum(overturned),
+    rate = mean(overturned),
+    .groups = "drop"
+  ) %>%
+  %>%
+  mutate(location = if_else(is_home_challenge == 1, "Home Challenge", "Away Challenge"))
+
+ggplot(home_data, aes(x = location, y = rate, fill = location)) +
+  geom_col(alpha = 0.85, show.legend = FALSE) +
+  scale_y_continuous(labels = percent_format()) +
+  labs(
+    title = "Overturn Success Rate: Home vs Away Challenges",
+    x = "",
+    y = "Overturn Rate"
+  ) +
+  theme_minimal(base_size = 14)
+
+```
+```{r}
+patterns <- reviews %>%
+  distinct(game_id, eventnum, .keep_all = TRUE) %>%
+  group_by(call_type, period) %>%
+  summarise(
+    n = n(),
+    overturn_rate = mean(overturned),
+    .groups = "drop"
+  ) %>%
+  filter(n >= 3)
+
+ggplot(patterns, aes(x = period, y = reorder(call_type, overturn_rate), fill = overturn_rate)) +
+  geom_tile(color = "white", size = 1) +
+  scale_fill_gradient2(
+    low = "#D00000", mid = "white", high = "#007A33",
+    midpoint = 0.5, labels = percent_format()
+  ) +
+  labs(
+    title = "Overturn Rate by Call Type and Quarter",
+    x = "Quarter",
+    y = "Call Type",
+    fill = "Overturn %"
+  ) +
+  theme_minimal(base_size = 13)
+```
+```{r}
+m1 <- glm(overturned ~ involvements + period, data = player_stats, family = binomial)
+cat("### Model 1: Player Involvement\n")
+summary(m1)
+cat("\nVIF:\n")
+print(vif(m1))
+```
+
+```{r}
+patterns <- reviews %>%
+  distinct(game_id, eventnum, .keep_all = TRUE) %>%
+  group_by(call_type, period) %>%
+  summarise(
+    n = n(),
+    overturn_rate = mean(overturned),
+    .groups = "drop"
+  ) %>%
+  filter(n >= 3)
+
+ggplot(patterns, aes(x = period, y = reorder(call_type, overturn_rate), fill = overturn_rate)) +
+  geom_tile(color = "white", size = 1) +
+  scale_fill_gradient2(
+    low = "#D00000", mid = "white", high = "#007A33",
+    midpoint = 0.5, labels = percent_format()
+  ) +
+  labs(
+    title = "Overturn Rate by Call Type and Quarter",
+    x = "Quarter",
+    y = "Call Type",
+    fill = "Overturn %"
+  ) +
+  theme_minimal(base_size = 13)
+```
+
+```{r}
+reviews_dedup <- reviews %>% distinct(game_id, eventnum, .keep_all = TRUE)
+m2 <- glm(overturned ~ is_home_challenge + call_type, data = reviews_dedup %>% mutate(is_home_challenge = case_when(
+  str_detect(desc, regex("home|host", ignore_case=T)) ~ 1,
+  str_detect(desc, regex("away|visitor", ignore_case=T)) ~ 0,
+  TRUE ~ NA_real_
+)) %>% na.omit()), family = binomial)
+cat("\n### Model 2: Home Advantage\n")
+summary(m2)
+cat("\nVIF:\n")
+print(vif(m2))
+```
+
+
+```{r}
+m3 <- glm(overturned ~ call_type * period, data = reviews_dedup, family = binomial)
+cat("\n### Model 3: Call Type × Quarter\n")
+summary(m3)
+cat("\nVIF:\n")
+print(vif(m3))
+```
+

@@ -1,0 +1,13 @@
+"BIGDATABALL
+DATASET","ccc","DATE","PLAYER ID","PLAYER","OWN
+TEAM","OPPONENT
+TEAM","starter","venue","MINUTES","usage","daysrest","draftpos","fanpos","yahpos","draftsal","fansal","yahsal","draftp","fanp","yahp","proj_points"
+"NBA 2022-2023 Regular Season",22200195,2022-11-13,203954,"Joel Embiid","Philadelphia","Utah","Y","H",36.68,53.56,0,"C","C","C",11100,10200,45,100.25,103.2,103.2,53.56
+"NBA 2022-2023 Regular Season",22200784,2023-02-02,203507,"Giannis Antetokounmpo","Milwaukee","LA Clippers","Y","H",36.43,57.24,1,"PF/C","PF/SF","PF",11900,11900,55,81.75,76.8,76.8,57.24
+"NBA 2022-2023 Regular Season",22200917,2023-02-26,203081,"Damian Lillard","Portland","Houston","Y","H",39.18,53.66,11,"PG","PG","PG",11400,10500,47,93,85.2,85.2,53.66
+"NBA 2021 Playoffs",42000315,2021-06-28,202326,"DeMarcus Cousins","LA Clippers","Phoenix","N","R",11.32,52.96,1,"C","C","C",3000,3700,10,24,24.9,24.9,52.96
+"NBA 2021-2022 Regular Season",22100481,2021-12-23,1627737,"Marquese Chriss","Dallas","Milwaukee","N","H",12.95,52.79,1,"PF","PF","C",3500,4000,10,21.75,22,22,52.79
+"NBA 2021-2022 Regular Season",22100668,2022-01-19,203954,"Joel Embiid","Philadelphia","Orlando","Y","H",27.05,55.48,1,"C","C","C",11000,10500,50,77,77.4,77.4,55.48
+"NBA 2021-2022 Regular Season",22100886,2022-02-17,1629029,"Luka Doncic","Dallas","New Orleans","Y","R",38.03,56.58,1,"PG","PG/SG","PG",12400,11300,55,84.25,77,77,56.58
+"NBA 2021-2022 Regular Season",22101218,2022-04-10,201567,"Kevin Love","Cleveland","Milwaukee","N","H",14.72,54.52,1,"PF","PF/C","PF",5700,5300,18,55,50,50,54.52
+"NBA 2019-2020 Regular Season",21900179,2019-11-16,201935,"James Harden","Houston","Minnesota","Y","R",38.68,53.93,0,"PG/SG","SG","SG",12200,12700,57,66.25,60,60,53.93

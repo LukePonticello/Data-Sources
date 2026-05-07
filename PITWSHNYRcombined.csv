@@ -1,0 +1,19 @@
+Team,S%,SV%,PDO,CF,CA,CF%,xGF,xGA,aGF,aGA,axDiff,SCF,SCA,SCF%,HDF,HDA,HDF%,HDGF,HDC%,HDGA,HDCO%,team,season,Important,Team_New York Rangers,Team_Pittsburgh Penguins,Team_Washington Capitals,Season,Team_Season,Team_Season_New York Rangers_2022,Team_Season_New York Rangers_2023,Team_Season_New York Rangers_2024,Team_Season_Pittsburgh Penguins_2022,Team_Season_Pittsburgh Penguins_2023,Team_Season_Pittsburgh Penguins_2024,Team_Season_Washington Capitals_2022,Team_Season_Washington Capitals_2023,Team_Season_Washington Capitals_2024
+Pittsburgh Penguins,7.5,0.93,100.5,3845.0,3540.0,52.1,198.7,174.7,180.0,153.0,3.0,1900.0,1650.0,53.5,550.0,524.0,51.2,80.0,12.7,69.0,11.6,penguins,2022,False,False,True,False,2022,Pittsburgh Penguins_2022,False,False,False,True,False,False,False,False,False
+,,,,nan,,,,,,,,,,,,,,,,,,penguins,2022,False,False,False,False,2023,,False,False,False,False,False,False,False,False,False
+Pittsburgh Penguins,7.2,0.922,99.4,4030.0,3719.0,52.0,201.9,188.1,168.0,172.0,-18.0,2074.0,1834.0,53.1,755.0,625.0,54.7,75.0,9.0,77.0,11.0,penguins,2023,False,False,True,False,2024,Pittsburgh Penguins_2024,False,False,False,False,False,True,False,False,False
+,,,,nan,,,,,,,,,,,,,,,,,,penguins,2023,False,False,False,False,2022,,False,False,False,False,False,False,False,False,False
+Pittsburgh Penguins,7.9,0.919,99.8,4190.0,3919.0,51.7,184.6,171.3,179.0,172.0,-6.0,1925.0,1869.0,50.7,705.0,623.0,53.1,71.0,9.1,73.0,10.5,penguins,2024,False,False,True,False,2023,Pittsburgh Penguins_2023,False,False,False,False,True,False,False,False,False
+,,,,nan,,,,,,,,,,,,,,,,,,penguins,2024,False,False,False,False,2024,,False,False,False,False,False,False,False,False,False
+New York Rangers,8.0,0.93,101.0,3281.0,3687.0,47.1,163.9,177.1,158.0,148.0,23.0,1618.0,1853.0,46.6,494.0,573.0,46.3,75.0,13.2,64.0,10.0,rangers,2022,False,True,False,False,2022,New York Rangers_2022,True,False,False,False,False,False,False,False,False
+,,,,nan,,,,,,,,,,,,,,,,,,rangers,2022,False,False,False,False,2023,,False,False,False,False,False,False,False,False,False
+New York Rangers,8.4,0.926,101.1,3607.0,3630.0,49.8,178.5,180.7,180.0,153.0,29.0,1866.0,1854.0,50.2,612.0,626.0,49.4,72.0,10.5,54.0,7.9,rangers,2023,False,True,False,False,2024,New York Rangers_2024,False,False,True,False,False,False,False,False,False
+,,,,nan,,,,,,,,,,,,,,,,,,rangers,2023,False,False,False,False,2022,,False,False,False,False,False,False,False,False,False
+New York Rangers,7.8,0.921,99.9,3959.0,3874.0,50.5,169.0,167.8,166.0,165.0,0.0,1855.0,1834.0,50.3,605.0,657.0,47.9,55.0,8.3,73.0,10.0,rangers,2024,False,True,False,False,2023,New York Rangers_2023,False,True,False,False,False,False,False,False,False
+,,,,nan,,,,,,,,,,,,,,,,,,rangers,2024,False,False,False,False,2024,,False,False,False,False,False,False,False,False,False
+Washington Capitals,8.3,0.922,100.5,3635.0,3552.0,50.6,173.2,165.1,179.0,157.0,14.0,1811.0,1756.0,50.8,531.0,545.0,49.3,70.0,11.6,70.0,11.4,capitals,2022,False,False,False,True,2022,Washington Capitals_2022,False,False,False,False,False,False,True,False,False
+,,,,nan,,,,,,,,,,,,,,,,,,capitals,2022,False,False,False,False,2023,,False,False,False,False,False,False,False,False,False
+Washington Capitals,8.0,0.916,99.6,3787.0,3814.0,49.8,182.2,181.9,174.0,182.0,-8.0,1874.0,1920.0,49.4,651.0,596.0,52.2,68.0,9.5,65.0,9.8,capitals,2023,False,False,False,True,2024,Washington Capitals_2024,False,False,False,False,False,False,False,False,True
+,,,,nan,,,,,,,,,,,,,,,,,,capitals,2023,False,False,False,False,2022,,False,False,False,False,False,False,False,False,False
+Washington Capitals,7.8,0.918,99.6,3640.0,4067.0,47.2,150.1,167.1,143.0,175.0,-15.0,1646.0,1806.0,47.7,610.0,637.0,48.9,63.0,9.4,69.0,9.8,capitals,2024,False,False,False,True,2023,Washington Capitals_2023,False,False,False,False,False,False,False,True,False
+,,,,nan,,,,,,,,,,,,,,,,,,capitals,2024,False,False,False,False,2024,,False,False,False,False,False,False,False,False,False

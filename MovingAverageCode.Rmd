@@ -1,0 +1,52 @@
+```{r}
+library(dplyr)
+library(ggplot2)
+```
+
+
+```{r}
+dimaggio <- read.csv("dimaggio.1941.csv")
+fields <- read.csv("fields.csv")
+all2021 <- read.csv("all2021.csv")
+```
+
+
+```{r}
+kyle_tucker_data <- all2021 %>%
+  filter(player_name == "Kyle Tucker") 
+
+
+kyle_tucker_data <- kyle_tucker_data %>%
+  mutate(H = ifelse(result == "H", 1, 0))
+
+
+kyle_tucker_data <- kyle_tucker_data %>%
+  mutate(DATE = as.Date(date)) # adjust 'date' to your actual date column
+```
+
+
+```{r}
+moving_average <- function(x, n=5){
+  stats::filter(x, rep(1/n, n), sides=1)
+}
+```
+
+
+```{r}
+kyle_tucker_data <- kyle_tucker_data %>%
+  arrange(DATE) %>%
+  mutate(MA_H = moving_average(H, n=7)) # example window size 7
+```
+
+
+```{r}
+ggplot(kyle_tucker_data, aes(x=DATE)) +
+  geom_line(aes(y=MA_H), color="cyan") +
+  geom_rug(data=kyle_tucker_data %>% filter(H==1), aes(x=DATE), sides="b", color="yellow") +
+  labs(title="Kyle Tucker Moving Average of Hits with Rug Plot",
+       x="Date",
+       y="Moving Average of Hits") +
+  theme_minimal()
+```
+
+
